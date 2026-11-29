@@ -2429,7 +2429,7 @@ body {
 <div class="app">
 
   <header class="topbar">
-    <div class="logo">smc-pro<span class="v">v0.57.0 · 🎬 共振劇本</span></div>
+    <div class="logo">smc-pro<span class="v">v0.58.0 · 🎬 共振劇本</span></div>
     <div class="kz-clock">
       <span class="kz-name" id="kzName">LOKZ</span>
       <span class="kz-time" id="kzTime">15:18:42</span>
@@ -7468,7 +7468,7 @@ injectICTFlagshipGrid();
       if(S.stage===2){ var rS=S.ext-S.leg; S.ote=S.leg+SEQ_OTE*rS; S.sl=S.ext+0.03*rS; S.wsl=Math.max(S.sl,S.ex13!=null?S.ex13:S.sl); }
       if(S.stage===2&&(c.c>=S.ext||i-S.mssBar>SEQ_MSS_BARS)) S={stage:0};
     }
-    out.L=L; out.S=S; out.N=N; out.mTrend=mTrend; return out;
+    out.L=L; out.S=S; out.N=N; out.mTrend=mTrend; out.jH=jH; out.jHp=jHp; out.jL=jL; out.jLp=jLp; return out;
   }
   window.seqReplay=seqReplay;
   // v0.56.0 實測卡狀態（只顯示、不擋單；與 TV SIG v4.9.6「實測卡」列同規則）
@@ -7505,19 +7505,44 @@ injectICTFlagshipGrid();
     return {score:sc, items:it, tier:sc>=60?'高共振':(sc<0?'反面':'一般'), col:sc>=60?'#3fb950':(sc<0?'#f85149':'#8b949e')};
   }
   window.smcRzScore=smcRzScore;
+  // v0.58.0 與 TV SIG v4.9.8 表格同步：劇本 ①–⑤ 五列（目前步驟亮黃）＋④ 目標流動性；選邊規則同 TV（順勢側優先）
+  function smcRzPx(v){ var a=Math.abs(v); return fmtPx(v,a>=1000?1:(a>=10?2:4)); }
+  function smcRzTradeScore(tr){ // 已成交單的共振分（④ 上一筆）
+    var W=SMC_RZ_W, kz=smcKzId(tr.t), sc=0, en=tr.fill, sle=(smcSlMode()==='wick'&&tr.wsl!=null)?tr.wsl:tr.sl, rp=en?Math.abs(en-sle)/en:0;
+    if(kz===3) sc+=W.ny; if(kz===2) sc+=W.ldn; if(tr.pin) sc+=W.pin; if(tr.choch) sc+=W.choch;
+    if(tr.wait!=null&&tr.wait<=8) sc+=W.wait; if(rp<0.005) sc+=W.sl; if(tr.deep) sc+=W.deep; return sc; }
   function smcRzBox(prop,cs){
-    var now=Date.now(), last=(cs&&cs.length)?cs[cs.length-1].t:now, t=Math.max(now,last), dd=smcDataDay(t);
-    var st=prop&&prop.seq&&!prop.none?(prop.seqStage||0):0, w=prop&&prop.wait!=null?prop.wait:null;
-    var step=dd.noWin?0:(st===2?(w===0?2:3):(st===3?5:0));
-    var r=smcRzScore(prop,t);
-    var steps=[['⓪','開場'],['①','掃'],['②','MSS'],['③','等 OTE'],['④','成交'],['⑤','持倉']];
-    var bar=steps.map(function(x,k){ var on=k===step||(k===4&&step===3); return '<span style="padding:1px 5px;border-radius:4px;'+(on?'background:rgba(240,185,11,.16);color:#F0B90B;font-weight:700':'color:#4a515c')+'">'+x[0]+' '+x[1]+'</span>'; }).join('');
-    var cd=st===2&&w!=null?(dd.dd?'⏱ '+w+'/36 數據日可等':(w<=8?'⏱ '+w+'/8'+(w>=6?' · 剩 '+(8-w)+' 根':''):'⏱ 8/8 到 → 撤單')):'';
-    return '<div style="margin:0 0 7px;padding:5px 9px;border-radius:6px;background:rgba(13,18,32,.6);border:1px solid '+(st>=2?r.col:'#30363d')+'">'
-      +'<div style="display:flex;flex-wrap:wrap;gap:2px;font-size:10px">'+bar+'</div>'
-      +(st>=2?('<div style="margin-top:3px"><span style="font-size:9px;color:#8b949e">共振劇本</span> <b style="color:'+r.col+';font-size:12px">'+(st===3?'':'預估 ')+(r.score>=0?'+':'−')+Math.abs(r.score)+' · '+r.tier+'</b>'+(cd?' <span style="font-size:10px;color:'+(w!=null&&w>8&&!dd.dd?'#f85149':(w>=6?'#d29922':'#8b949e'))+'">'+cd+'</span>':'')+'</div>'
-        +'<div style="color:#8b949e;font-size:10px;margin-top:1px">'+(r.items.length?r.items.join(' · '):'沒有加減分卡')+'</div>')
-       :'<div style="color:#8b949e;font-size:10px;margin-top:3px">還沒到 ② MSS · 有設定時這裡顯示共振分</div>')
+    var now=Date.now(), N=cs?cs.length:0, last=N?cs[N-1].t:now, t=Math.max(now,last), dd=smcDataDay(t);
+    var q=window._smcSeq||null, mT=q?q.mTrend:0, L=q?q.L:{stage:0}, S=q?q.S:{stage:0};
+    var side=(L.stage>=1&&mT===1)?1:((S.stage>=1&&mT===-1)?-1:(L.stage>=1?1:(S.stage>=1?-1:0)));
+    var A=side===1?L:(side===-1?S:{stage:0}), st=A.stage||0, tr=side!==0&&mT*side===1;
+    var w=(st===2&&A.mssBar!=null)?(N-1-A.mssBar):null;
+    var step=dd.noWin?0:(side===0?0:(st===1?1:(st===2?(w===0?2:3):(st===3?5:0))));
+    var wick=smcSlMode()==='wick', en=st===3?A.fill:A.ote, sle=(wick&&A.wsl!=null)?A.wsl:A.sl, rp=(en&&sle!=null)?Math.abs(en-sle)/en*100:null;
+    var pre=smcRzScore({seq:true,seqStage:st,pin:A.pin,choch:A.choch,wait:w,wRisk:rp!=null?rp/100:null,deep:A.deep},t);
+    var lastT=null; if(q&&q.trades){ for(var k=q.trades.length-1;k>=0;k--){ var x=q.trades[k], sg=x.dir==='short'?-1:1; if(x.outcome!=='offkz'&&x.trend*sg===1){ lastT=x; break; } } }
+    var lastSc=lastT?smcRzTradeScore(lastT):null;
+    function sgn(v){ return (v>=0?'+':'−')+Math.abs(v); } function tier(v){ return v>=60?'高共振':(v<0?'反面':'一般'); } function tc(v){ return v>=60?'#3fb950':(v<0?'#f85149':'#8b949e'); }
+    var ON='#e6edf3', OFF='#4a515c', Y='#F0B90B';
+    var w3='—', c3=ON;
+    if(st===2&&w!=null){ w3=dd.dd?('⏱ '+w+'/36 數據日可等'):(w<=8?('⏱ '+w+'/8'+(w>=6?' 剩 '+(8-w)+' 根':'')+' · +12'):'⏱ 8/8 到 → 撤單');
+      if(rp!=null) w3+=' · SL '+rp.toFixed(2)+'%'+(rp<0.5?' −37':''); c3=(w>8&&!dd.dd)?'#f85149':(w>=6?'#d29922':ON); }
+    var rows=[['① 掃',side===0?'—':((side===1?'▲ ':'▼ ')+(A.pin?'收針 −6 · ':'')+'OI洗出／SMT 看 TV'),ON],
+      ['② MSS',st>=2?((A.choch?'CHoCH −19':'BOS')+(tr?'':' · 逆勢只看')):'—',ON],
+      ['③ 等OTE',w3,c3],
+      ['④ 共振',st===2?('預估 '+sgn(pre.score)+' · '+tier(pre.score)):(lastSc==null?'—':('上一筆 '+sgn(lastSc)+' · '+tier(lastSc))),st===2?tc(pre.score):ON],
+      ['⑤ 持倉',(st===3&&A.fireBar!=null)?('第 '+(N-1-A.fireBar)+' 根'):'—',ON]];
+    var html=rows.map(function(r,k){ var on=(k===0&&step===1)||(k===1&&step===2)||(k===2&&step===3)||(k===3&&(step===3||step===4))||(k===4&&step===5);
+      return '<div style="display:flex;gap:8px;font-size:11px;line-height:1.55"><span style="width:52px;flex:none;color:'+(on?Y:OFF)+';font-weight:'+(on?700:400)+'">'+r[0]+'</span><span style="color:'+(on?r[2]:OFF)+'">'+r[1]+'</span></div>'; }).join('');
+    // ④ 目標流動性（同 TV：MSS 後已越過 → 只看 TP 2R；在 OTE 外側 → 標前高／前低／EQH／EQL）
+    var tg='';
+    if(q&&st>=2&&side!==0&&A.mssBar!=null&&en!=null){ var isL=side===1, tgt=isL?q.jH:q.jL, prv=isL?q.jHp:q.jLp, ext=null;
+      for(var b=Math.max(A.mssBar,N-151);b<N;b++){ var v=isL?cs[b].h:cs[b].l; ext=ext==null?v:(isL?Math.max(ext,v):Math.min(ext,v)); }
+      if(tgt!=null&&ext!=null&&(isL?ext>tgt:ext<tgt)) tg='④ 目標流動性已掃過 · 看 TP 2R';
+      else if(tgt!=null&&(isL?tgt>en:tgt<en)){ var eq=prv!=null&&Math.abs(tgt-prv)/tgt<0.0015; tg='④ 目標流動性 '+(eq?(isL?'EQH ':'EQL '):(isL?'前高 ':'前低 '))+smcRzPx(tgt); } }
+    return '<div style="margin:0 0 7px;padding:5px 9px;border-radius:6px;background:rgba(13,18,32,.6);border:1px solid '+(st>=2?(st===2?tc(pre.score):'#30363d'):'#30363d')+'">'
+      +'<div style="font-size:9px;color:#8b949e;letter-spacing:.5px;margin-bottom:2px">共振劇本'+(side===0?'':' · '+(side===1?'▲ 多':'▼ 空')+(tr?' 順勢':' 逆勢／未定'))+'</div>'+html
+      +(tg?'<div style="font-size:10px;color:#B388FF;margin-top:3px">'+tg+'</div>':'')
       +'<div style="font-size:9px;color:#6e7681;margin-top:2px">OI洗出 +16／SMT背離 +36／量比 +11 看 TV · 以 TV 為準 · ≥60 高／&lt;0 反面 · 只顯示</div></div>';
   }
   window.smcRzBox=smcRzBox;
@@ -7752,7 +7777,7 @@ injectICTFlagshipGrid();
     var pos; if(d.pos==null)pos='—'; else if(d.pos<0||d.pos>1)pos='<b style="color:#d29922">突破區間</b>'; else { var zTxt=d.pos>=0.55?'溢價':(d.pos<=0.45?'折扣':'均衡'), zCol=d.pos>=0.55?'#f85149':(d.pos<=0.45?'#3fb950':'#8b949e'); pos='<b style="font-family:monospace">'+(d.pos*100).toFixed(0)+'% <span style="color:'+zCol+'">'+zTxt+'</span></b>'; }
     function row(l,v){ return '<div style="display:flex;justify-content:space-between;padding:2px 0"><span style="color:#8b949e">'+l+'</span>'+v+'</div>'; }
     var base=row('結構偏向',bias)+row('最近結構事件',evt)+row('區間','<b style="font-family:monospace;color:#c9d1d9">高 '+fmtPx(d.hi,dp)+' · 低 '+fmtPx(d.lo,dp)+' · EQ '+fmtPx(d.eq,dp)+'</b>')+row('現價位置',pos);
-    var lv=detectLevels(cs,d); var seq=seqReplay(cs); var prop=proposeSetup(d,lv,seq); lastProposal=prop;
+    var lv=detectLevels(cs,d); var seq=seqReplay(cs); window._smcSeq=seq; var prop=proposeSetup(d,lv,seq); lastProposal=prop;
     var ict=detectICTModels(cs), kb=detectKbars(cs), hm=detectHarmonic(cs), tl=detectTrendline(cs);
     var reso=computeResonance(prop,lv,ict,kb,hm,tl,kzActive()); window.lastResonance=reso;
     window.lastDetect={sym:curSym(), lv:lv, prop:prop, reso:reso, ict:ict, kb:kb, hm:hm, tl:tl};
