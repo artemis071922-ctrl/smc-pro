@@ -2417,6 +2417,18 @@ body {
   background: linear-gradient(180deg, transparent 0, rgba(13,17,23,0.95) 8%, var(--bg-1) 100%);
 }
 .wr-decision .wd-prices { padding-top: 4px; }
+
+/* ★ v0.60.0 改版 P1 拆除：畫面只留一個方向／分數（卡片＝唯一真相）。邏輯保留、只隱藏，不改交易規則 */
+footer.bottom-bar{display:none !important}          /* 小單動能引擎（MA/MACD）＋小單訊號流＋小單卡 .smentry */
+nav.rank-strip{display:none !important}              /* 五幣排行 */
+#highEntryCard,#advisor{display:none !important}     /* 高勝率進場卡、ICT 軍師（小幫手） */
+aside.right-col{display:none !important}
+.three-col{grid-template-columns:220px 1fr !important}
+.upper{height:calc(100vh - 52px - 32px) !important}
+@media (max-width:900px){.three-col{grid-template-columns:1fr !important}.upper{height:auto !important}}
+.cs-verdict{display:none !important}
+.warroom .wr-rank,.warroom .wr-rank-of,.warroom .wr-tier,#wrDirBadge{display:none !important} /* 戰情室頂的排位／高勝率／示範方向（來自排行假資料） */
+.btn.primary[onclick*="triggerSignal"],.btn.small-trade{display:none !important} /* 示範觸發鈕「高勝率訊號／小單訊號」；頂部「七條件全過」裁決字已隱藏 */
 </style>
 </head>
 <body>
@@ -2429,7 +2441,7 @@ body {
 <div class="app">
 
   <header class="topbar">
-    <div class="logo">smc-pro<span class="v">v0.59.0 · 七條件 v2</span></div>
+    <div class="logo">smc-pro<span class="v">v0.60.0 · P1 拆除</span></div>
     <div class="kz-clock">
       <span class="kz-name" id="kzName">LOKZ</span>
       <span class="kz-time" id="kzTime">15:18:42</span>
@@ -2438,7 +2450,7 @@ body {
     <div class="okx-status"><span class="dot"></span><span>OKX REST / WS</span></div>
     <div class="spacer"></div>
     <button class="btn" onclick="openAtlas()">📖 圖鑑</button>
-    <button class="btn primary" onclick="connectRank(1); triggerSignal('11_london_judas','short',78);">🎯 高勝率訊號</button>
+    <button class="btn primary" style="display:none" onclick="connectRank(1); triggerSignal('11_london_judas','short',78);">🎯 高勝率訊號</button>
     <button class="btn small-trade" onclick="connectRank(4); triggerSignal('10_idm','long',68);">⚡ 小單訊號</button>
     <button class="btn" onclick="resetSignal()">⟳ 重置</button>
     <button class="btn" id="soundToggleBtn" onclick="toggleSound()" title="切換鈴聲開關" style="min-width:38px; padding:6px 10px">🔔</button>
