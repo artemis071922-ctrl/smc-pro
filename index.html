@@ -2429,7 +2429,7 @@ body {
 <div class="app">
 
   <header class="topbar">
-    <div class="logo">smc-pro<span class="v">v0.58.0 · 🎬 共振劇本</span></div>
+    <div class="logo">smc-pro<span class="v">v0.59.0 · 七條件 v2</span></div>
     <div class="kz-clock">
       <span class="kz-name" id="kzName">LOKZ</span>
       <span class="kz-time" id="kzTime">15:18:42</span>
@@ -7478,6 +7478,8 @@ injectICTFlagshipGrid();
     var nx=dd.next?new Date(dd.next+8*3600000).toISOString().slice(5,16).replace('-','/').replace('T',' '):null;
     if(dd.noWin) return {col:'#f85149',txt:'⛔ 數據 ±30 分禁區',note:'不進場、撤掉未成交掛單'};
     if(kz===2) return {col:'#8b949e',txt:'倫敦 · 模擬盤不打（C03）',note:'69 天倫敦 23 筆 35% −0.10R，只看、只記錄'};
+    var dowTW=new Date(t+8*3600000).getUTCDay(); // v0.59.0 SOP v1.5：週末只打紐約 KZ（與 TV SIG v4.9.9 同步）
+    if((dowTW===0||dowTW===6)&&kz!==3) return {col:'#8b949e',txt:'週末 · 只打紐約 KZ（模擬盤）',note:'SOP v1.5：週末只打紐約 21:30–24:00，累積樣本'};
     if(dd.dd) return {col:kz===3?'#3fb950':'#d29922',txt:kz===3?'T001 ✓ 數據日 × 紐約':'數據日 · 可等久',note:kz===3?'實測卡 T001：14 筆 79% +1.20R（候選）':'數據日不受 40 分撤單限制'};
     if(!prop||prop.none||!prop.seq) return {col:'#8b949e',txt:nx?'下個數據 '+nx:'—',note:'目前沒有在等的單'};
     if(tr!==1) return {col:'#8b949e',txt:'逆勢／未定 · 只看',note:'大結構（擺動 60）不同向'};
@@ -7534,6 +7536,10 @@ injectICTFlagshipGrid();
       ['⑤ 持倉',(st===3&&A.fireBar!=null)?('第 '+(N-1-A.fireBar)+' 根'):'—',ON]];
     var html=rows.map(function(r,k){ var on=(k===0&&step===1)||(k===1&&step===2)||(k===2&&step===3)||(k===3&&(step===3||step===4))||(k===4&&step===5);
       return '<div style="display:flex;gap:8px;font-size:11px;line-height:1.55"><span style="width:52px;flex:none;color:'+(on?Y:OFF)+';font-weight:'+(on?700:400)+'">'+r[0]+'</span><span style="color:'+(on?r[2]:OFF)+'">'+r[1]+'</span></div>'; }).join('');
+    // v0.59.0 ⑤ FVG 列（同 TV SIG v4.9.9：近 11 根第一個 FVG 方向＝目前劇本方向 → C11 加分，只提醒）
+    var fvgDir=0; for(var fk=0;fk<=10&&N-1-fk-2>=0;fk++){ var c0=cs[N-1-fk], c2=cs[N-1-fk-2]; if(c2.h<c0.l){fvgDir=1;break;} if(c2.l>c0.h){fvgDir=-1;break;} }
+    var fvgOK=side!==0&&fvgDir===side;
+    html+='<div style="display:flex;gap:8px;font-size:11px;line-height:1.55"><span style="width:52px;flex:none;color:#8b949e">⑤ FVG</span><span style="color:'+(fvgOK?'#3fb950':'#8b949e')+'">'+(side===0?'—':(fvgOK?'✓ 同向 FVG（C11 加分）':'— 沒有同向 FVG'))+'</span></div>';
     // ④ 目標流動性（同 TV：MSS 後已越過 → 只看 TP 2R；在 OTE 外側 → 標前高／前低／EQH／EQL）
     var tg='';
     if(q&&st>=2&&side!==0&&A.mssBar!=null&&en!=null){ var isL=side===1, tgt=isL?q.jH:q.jL, prv=isL?q.jHp:q.jLp, ext=null;
