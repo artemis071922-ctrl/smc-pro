@@ -2441,7 +2441,7 @@ aside.right-col{display:none !important}
 <div class="app">
 
   <header class="topbar">
-    <div class="logo">smc-pro<span class="v">v0.60.0 · P1 拆除</span></div>
+    <div class="logo">smc-pro<span class="v">v0.60.1 · P1 拆除</span></div>
     <div class="kz-clock">
       <span class="kz-name" id="kzName">LOKZ</span>
       <span class="kz-time" id="kzTime">15:18:42</span>
@@ -2576,35 +2576,35 @@ aside.right-col{display:none !important}
         <div class="section-title">標的 <span class="right" style="font-size:10px;color:var(--text-dim);font-weight:500">點即切換戰情室</span></div>
         <div class="symbols">
           <div class="sym-row btc active" data-sym="BTC" data-rank="1" onclick="connectRank(1)">
-            <div><div class="sym-name">BTC</div><div class="sym-price" id="priceBTC">104,932</div></div>
+            <div><div class="sym-name">BTC</div><div class="sym-price" id="priceBTC">未連線</div></div>
             <div class="sym-meta">
               <div class="sym-change dn" id="chgBTC">-0.42%</div>
               <div class="sym-score s-high">⑪ 78</div>
             </div>
           </div>
           <div class="sym-row" data-sym="ETH" data-rank="2" onclick="connectRank(2)">
-            <div><div class="sym-name">ETH</div><div class="sym-price">2,418</div></div>
+            <div><div class="sym-name">ETH</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
               <div class="sym-change dn">-0.71%</div>
               <div class="sym-score s-high">⑤ 75</div>
             </div>
           </div>
           <div class="sym-row" data-sym="SOL" data-rank="3" onclick="connectRank(3)">
-            <div><div class="sym-name">SOL</div><div class="sym-price">142.30</div></div>
+            <div><div class="sym-name">SOL</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
               <div class="sym-change up">+0.18%</div>
               <div class="sym-score s-mid">⑨ 72</div>
             </div>
           </div>
           <div class="sym-row" data-sym="XRP" data-rank="4" onclick="connectRank(4)">
-            <div><div class="sym-name">XRP</div><div class="sym-price">0.5821</div></div>
+            <div><div class="sym-name">XRP</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
               <div class="sym-change dn">-0.33%</div>
               <div class="sym-score s-mid">⑩ 68</div>
             </div>
           </div>
           <div class="sym-row" data-sym="TRX" data-rank="5" onclick="connectRank(5)">
-            <div><div class="sym-name">TRX</div><div class="sym-price">0.2645</div></div>
+            <div><div class="sym-name">TRX</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
               <div class="sym-change up">+0.32%</div>
               <div class="sym-score s-low">⑫ 52</div>
@@ -3195,16 +3195,11 @@ function tick() {
   const remainSec = kz.end > 0 ? (kz.end - (now.getHours()*60+now.getMinutes()))*60 - now.getSeconds() : 0;
   document.getElementById('kzCountdown').textContent = kz.end > 0 ? ' · 結束 ' + fmtHMS(remainSec) : '';
 
-  // BTC 價格：L1 真實 OKX 價優先；WS 未連線時回退模擬波（狀態燈會明確標示「模擬」）
-  let pStr;
-  if (window.LIVE_PX && typeof window.LIVE_PX.BTC === 'number') {
-    pStr = window.LIVE_PX.BTC.toLocaleString(undefined, { maximumFractionDigits: 0 });
-  } else {
-    const basePrice = 104932;
-    const wave = Math.sin(now.getTime()/3000) * 18 + (Math.random()-0.5)*4;
-    pStr = Number((basePrice + wave).toFixed(0)).toLocaleString();
-  }
+  // BTC 價格：只顯示真實 OKX 價；沒連線、或超過 60 秒沒更新，就寫「未連線」（v0.60.1 起不再用模擬價）
+  const pxLive = window.LIVE_PX && typeof window.LIVE_PX.BTC === 'number' && Date.now() - (window.LIVE_AT || 0) < 60000;
+  const pStr = pxLive ? window.LIVE_PX.BTC.toLocaleString(undefined, { maximumFractionDigits: 0 }) : '未連線';
   document.getElementById('priceBTC').textContent = pStr;
+  if (!pxLive) document.querySelectorAll('.sym-price').forEach(function (e) { e.textContent = '未連線'; });
   const _rp = document.getElementById('rulerPrice'); if (_rp) _rp.textContent = pStr;
   // ★ v0.21 移除 smEntry 主時鐘覆寫（讓 promoteRank 控制小單卡進場價）★
 
@@ -7859,7 +7854,7 @@ injectICTFlagshipGrid();
   function connect(){
     if(manualClosed) return;
     setStatus('connecting','OKX 連線中…');
-    try { ws=new WebSocket('wss://ws.okx.com:8443/ws/v5/public'); }
+    try { ws=new WebSocket('wss://ws.okx.com/ws/v5/public'); }
     catch(e){ scheduleRetry(); return; }
     ws.onopen=function(){
       retry=0;
@@ -7878,7 +7873,7 @@ injectICTFlagshipGrid();
         var ch=msg.arg.channel||'';
         if(ch.indexOf('candle')===0){ ingestCandles(sym.k, msg.data); setStatus('live','OKX 實時'); return; }
         var last=parseFloat(msg.data[0].last);
-        if(!isNaN(last)){ window.LIVE_PX[sym.k]=last; paintPrice(sym.k); setStatus('live','OKX 實時'); }
+        if(!isNaN(last)){ window.LIVE_PX[sym.k]=last; window.LIVE_AT=Date.now(); paintPrice(sym.k); setStatus('live','OKX 實時'); }
       }
     };
     ws.onclose=function(){ clearInterval(pingTimer); if(!manualClosed){ setStatus('down','OKX 重連中…'); scheduleRetry(); } };
