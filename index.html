@@ -2423,6 +2423,12 @@ footer.bottom-bar{display:none !important}          /* 小單動能引擎（MA/M
 nav.rank-strip{display:none !important}              /* 五幣排行 */
 #highEntryCard,#advisor{display:none !important}     /* 高勝率進場卡、ICT 軍師（小幫手） */
 aside.right-col{display:none !important}
+/* ★ v0.61.0 拆示範資料：這些欄位沒有真資料來源（訊號時間軸、階段、倒數、小單 SL、TP2／TP3、除錯條），一律不顯示 */
+.warroom .wr-fresh,.warroom .wr-stage,#wrClock{display:none !important}
+.warroom .wd-cell.sl-small,.warroom .wd-tp[data-target-line="tp2"],.warroom .wd-tp[data-target-line="tp3"],.warroom .wd-tp-sub{display:none !important}
+.warroom .wd-chips,.warroom .wr-decision.no-sig .wd-btn.execute{display:none !important}
+#promoteDebugBar,#execPanelDebugBar{display:none !important}
+.sym-change.na{color:var(--text-dim);background:rgba(120,120,120,0.16)}
 .three-col{grid-template-columns:220px 1fr !important}
 .upper{height:calc(100vh - 52px - 32px) !important}
 @media (max-width:900px){.three-col{grid-template-columns:1fr !important}.upper{height:auto !important}}
@@ -2441,7 +2447,7 @@ aside.right-col{display:none !important}
 <div class="app">
 
   <header class="topbar">
-    <div class="logo">smc-pro<span class="v">v0.60.1 · P1 拆除</span></div>
+    <div class="logo">smc-pro<span class="v">v0.61.0 · 拆示範資料</span></div>
     <div class="kz-clock">
       <span class="kz-name" id="kzName">LOKZ</span>
       <span class="kz-time" id="kzTime">15:18:42</span>
@@ -2461,15 +2467,15 @@ aside.right-col{display:none !important}
   <!-- ★ v0.17 七條件內建燈號條（取代下方 LED + 全過 banner）★ -->
   <nav class="cond-strip">
     <div class="cs-leds">
-      <span class="cs-led ok" data-led="1" data-target-line="kz" title="KZ">①</span>
-      <span class="cs-led ok" data-led="2" title="偏向">②</span>
-      <span class="cs-led ok" data-led="3" data-target-line="eq" title="位置">③</span>
-      <span class="cs-led ok" data-led="4" title="分數">④</span>
-      <span class="cs-led ok" data-led="5" data-target-line="ob" title="OB">⑤</span>
-      <span class="cs-led ok" data-led="6" data-target-line="sl_main" title="SL">⑥</span>
-      <span class="cs-led ok" data-led="7" data-target-line="tp2" title="R:R">⑦</span>
+      <span class="cs-led idle" data-led="1" data-target-line="kz" title="① 時段">①</span>
+      <span class="cs-led idle" data-led="2" title="② 偏向 · 看 TV 指標">②</span>
+      <span class="cs-led idle" data-led="3" data-target-line="eq" title="③ 位置 · 看 TV 指標">③</span>
+      <span class="cs-led idle" data-led="4" title="④ 分數 · 看 TV 指標">④</span>
+      <span class="cs-led idle" data-led="5" data-target-line="ob" title="⑤ 看 TV 指標">⑤</span>
+      <span class="cs-led idle" data-led="6" data-target-line="sl_main" title="⑥ 停損距離 · 等 setup">⑥</span>
+      <span class="cs-led idle" data-led="7" data-target-line="tp2" title="⑦ R:R · 看 TV 指標">⑦</span>
     </div>
-    <div class="cs-labels">KZ · 偏向 · 位置 · 分數 · OB · SL · R:R</div>
+    <div class="cs-labels">① 時段、⑥ 停損距離即時算 · 灰燈看 TV 指標</div>
     <div class="cs-verdict">
       <span class="cs-verdict-dot"></span>
       <span class="cs-verdict-main" id="verdictMain">七條件全過 · 可進場做空</span>
@@ -2578,35 +2584,35 @@ aside.right-col{display:none !important}
           <div class="sym-row btc active" data-sym="BTC" data-rank="1" onclick="connectRank(1)">
             <div><div class="sym-name">BTC</div><div class="sym-price" id="priceBTC">未連線</div></div>
             <div class="sym-meta">
-              <div class="sym-change dn" id="chgBTC">-0.42%</div>
+              <div class="sym-change na" id="chgBTC" title="今天漲跌（台北 08:00 起算，和 TV 日線同）">—</div>
               <div class="sym-score s-high">⑪ 78</div>
             </div>
           </div>
           <div class="sym-row" data-sym="ETH" data-rank="2" onclick="connectRank(2)">
             <div><div class="sym-name">ETH</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
-              <div class="sym-change dn">-0.71%</div>
+              <div class="sym-change na" title="今天漲跌（台北 08:00 起算，和 TV 日線同）">—</div>
               <div class="sym-score s-high">⑤ 75</div>
             </div>
           </div>
           <div class="sym-row" data-sym="SOL" data-rank="3" onclick="connectRank(3)">
             <div><div class="sym-name">SOL</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
-              <div class="sym-change up">+0.18%</div>
+              <div class="sym-change na" title="今天漲跌（台北 08:00 起算，和 TV 日線同）">—</div>
               <div class="sym-score s-mid">⑨ 72</div>
             </div>
           </div>
           <div class="sym-row" data-sym="XRP" data-rank="4" onclick="connectRank(4)">
             <div><div class="sym-name">XRP</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
-              <div class="sym-change dn">-0.33%</div>
+              <div class="sym-change na" title="今天漲跌（台北 08:00 起算，和 TV 日線同）">—</div>
               <div class="sym-score s-mid">⑩ 68</div>
             </div>
           </div>
           <div class="sym-row" data-sym="TRX" data-rank="5" onclick="connectRank(5)">
             <div><div class="sym-name">TRX</div><div class="sym-price">未連線</div></div>
             <div class="sym-meta">
-              <div class="sym-change up">+0.32%</div>
+              <div class="sym-change na" title="今天漲跌（台北 08:00 起算，和 TV 日線同）">—</div>
               <div class="sym-score s-low">⑫ 52</div>
             </div>
           </div>
@@ -3199,7 +3205,17 @@ function tick() {
   const pxLive = window.LIVE_PX && typeof window.LIVE_PX.BTC === 'number' && Date.now() - (window.LIVE_AT || 0) < 60000;
   const pStr = pxLive ? window.LIVE_PX.BTC.toLocaleString(undefined, { maximumFractionDigits: 0 }) : '未連線';
   document.getElementById('priceBTC').textContent = pStr;
-  if (!pxLive) document.querySelectorAll('.sym-price').forEach(function (e) { e.textContent = '未連線'; });
+  if (!pxLive) {
+    document.querySelectorAll('.sym-price').forEach(function (e) { e.textContent = '未連線'; });
+    document.querySelectorAll('.sym-change').forEach(function (e) { e.textContent = '—'; e.className = 'sym-change na'; });
+  }
+  // ① 時段燈：現行規則只打紐約 KZ 21:30–24:00（數據發布前後 30 分網站不知道，看 TV 指標）
+  const _l1 = document.querySelector('.cs-led[data-led="1"]');
+  if (_l1) {
+    const inNY = kz.name === 'NYKZ';
+    _l1.classList.remove('ok', 'fail', 'idle'); _l1.classList.add(inNY ? 'ok' : 'fail');
+    _l1.title = '① 時段 · ' + (inNY ? '紐約 KZ 內' : '不在紐約 KZ 21:30–24:00') + '（數據 ±30 分禁區看 TV）';
+  }
   const _rp = document.getElementById('rulerPrice'); if (_rp) _rp.textContent = pStr;
   // ★ v0.21 移除 smEntry 主時鐘覆寫（讓 promoteRank 控制小單卡進場價）★
 
@@ -3751,6 +3767,8 @@ function execHighTrade(source, rankNum) {
     sig = d.high; sym = d.sym;
   }
 
+  if (sig.demo) { showToast('目前沒有訊號可執行', 'warn'); return; }
+
   // v0.25.6 標記模式：已執行不 toggle · 點主按鈕只顯示提示，× 取消另外按
   if (EXECUTED_SIGNALS.high &&
       EXECUTED_SIGNALS.high.sym === sym &&
@@ -4262,6 +4280,8 @@ const RANK_DB = {
        small:   { model:'⑨ 銀彈',   modelFull:'銀彈 短多',       side:'long',  score:48, entry:0.2640, slMain:0.2628, slSmall:0.2632, tp1:0.2654, tp2:0.2665, tp3:0.2680, chapters:'Ch9',  narrative:'5M KZ 內小多單' }
   }
 };
+// v0.61.0：上面的模型／分數／價位是示範值，標記起來；即時偵測寫回真資料前，不顯示、不響鈴、不寫進復盤
+Object.values(RANK_DB).forEach(r => ['high', 'small', 'advisor'].forEach(t => { if (r[t]) r[t].demo = true; }));
 
 // ★★ v0.22 ICT 17 模型完整資料庫（雙引擎後備）★★
 // 結構：ch 章節 / name 模型名 / rule 規則 / target 目標 / risk 風險 / conditions 進場條件 / sl SL邏輯 / tp TP邏輯
@@ -5401,7 +5421,7 @@ function pickTopSignal(type, opts) {
     const r = RANK_DB[i];
     if (!r || !r[type]) continue;
     const s = r[type];
-    if (s.score < minScore) continue;
+    if (s.demo || s.score < minScore) continue;
     cands.push({ rank: i, sym: r.sym, sig: s, htfBias: r.htfBias });
   }
   if (!cands.length) return null;
@@ -5932,7 +5952,8 @@ function promoteRank(n) {
     window._dbgT = setTimeout(() => { bar.style.opacity = '0'; }, 5000);
   } catch(e) { console.error('debug bar err', e); }
 
-  showToast('⏫ #' + n + ' ' + d.sym + ' ' + d.model + ' 晉升戰情室 · ' + d.score + ' 分', d.score >= 75 ? 'normal' : 'warn');
+  try { if (window.smcSyncReal) window.smcSyncReal(); } catch (e) {}   // 馬上用真資料蓋掉
+  if (!d.demo) showToast('⏫ #' + n + ' ' + d.sym + ' ' + d.model + ' 晉升戰情室 · ' + d.score + ' 分', d.score >= 75 ? 'normal' : 'warn');
   
   // ★ v0.25.5 切換戰情室後重新套用執行狀態視覺（持倉狀態跨切換持續顯示）★
   applyExecutedVisuals();
@@ -5951,7 +5972,7 @@ function connectRank(n) {
   if (!d) return;
   // ★ v0.25.5 修：切換戰情室「不」清除執行狀態 ─ 持倉狀態屬於訊號，不屬於戰情室 ★
   promoteRank(n);
-  showToast('🔗 戰情室已連接 #' + n + ' ' + d.sym + ' · ' + d.high.model + ' · ' + d.high.score + ' 分', 'normal');
+  showToast('🔗 戰情室已切到 ' + d.sym + (d.high.demo ? '' : ' · ' + d.high.model + ' · ' + d.high.score + ' 分'), 'normal');
 
   // ★★★ v0.26.2 軍師訊號覆寫（若軍師執行中，戰情室頭部反映軍師訊號）★★★
   applyAdvisorWarroomOverride();
@@ -5982,6 +6003,7 @@ function toggleFullscreen() {
 // ===== 開當下排位的旗艦卡 =====
 function openCurrentFlagship() {
   const d = RANK_DB[CURRENT_RANK];
+  if (d.high.demo) { showToast('目前沒有訊號，等即時偵測', 'normal'); return; }
   document.getElementById('modalTitle').textContent = d.sym + ' · ' + d.modelFull + ' · ' + (d.side === 'short' ? '做空 ▼' : '做多 ▲') + ' · ' + d.score + ' 分';
   document.getElementById('modalOverlay').classList.add('show');
 }
@@ -6384,6 +6406,8 @@ function closeAI() {
 function renderAICats() {
   const cats = {};
   AI_QA.forEach((qa, i) => {
+    // v0.61.0：狀態、統計、「可以進場嗎」的答案是示範數字，不再列出
+    if (qa.c === '📊 狀態' || qa.c === '📈 統計' || qa.a === qAdvCanEnter) return;
     if (!cats[qa.c]) cats[qa.c] = [];
     cats[qa.c].push({ ...qa, idx: i });
   });
@@ -6417,18 +6441,7 @@ function askAI(idx) {
 
 // ===== 預設情境 =====
 window.addEventListener('load', () => {
-  const fake = new Date(Date.now() - 3*60*1000);
-  SIG.triggered = true;
-  SIG.signalAt = fake;
-  SIG.signalTimeStr = fmtTime(fake);
-  SIG.mode = 'high';
-  SIG.model = '11_london_judas';
-  SIG.side = 'short';
-  SIG.score = 78;
-
-  SMALL.triggered = true;
-  SMALL.startedAt = new Date(Date.now() - 17*1000);  // 17 秒前觸發
-
+  // v0.61.0：開頁不再放示範訊號
   document.getElementById('freshTime').textContent = SIG.signalTimeStr;
   document.getElementById('advTime').textContent = SIG.signalTimeStr;
 
@@ -6485,7 +6498,7 @@ window.addEventListener('load', () => {
       <span class="icon">🤖</span>
       <div>
         <div class="title">ICT 軍師 AI</div>
-        <div class="sub">50 條規則庫 · 零成本 · 離線可用</div>
+        <div class="sub">名詞與模型說明 · 離線可用</div>
       </div>
     </div>
     <button class="ai-close" onclick="closeAI()" aria-label="關閉">✕</button>
@@ -6493,8 +6506,8 @@ window.addEventListener('load', () => {
 
   <div class="ai-log" id="aiLog">
     <div class="ai-empty">
-      👋 我是 ICT 軍師 AI，吃當下駕駛艙狀態 + ICT 17 模型規則庫<br>
-      點下方任意常用問題，或自由提問。
+      👋 我是 ICT 軍師 AI，這裡是 ICT 名詞與模型說明<br>
+      不看即時行情，進出場以 TV 指標為準。
     </div>
   </div>
 
@@ -6541,7 +6554,7 @@ window.addEventListener('load', () => {
     const ctx = {};
     // 七條件 LED（頂部 ①-⑦ · class="cs-led ok" 為通過）
     const leds = document.querySelectorAll('.cs-led');
-    ctx.cond_leds = Array.from(leds).map(el => el.classList.contains('ok'));
+    ctx.cond_leds = Array.from(leds).map(el => el.classList.contains('idle') ? null : el.classList.contains('ok'));
     ctx.cond_led_ok = ctx.cond_leds.filter(Boolean).length;
     // KZ 名稱（LOKZ / NYKZ / AKZ / 時段外）
     const kzEl = document.querySelector('#kzName');
@@ -7276,14 +7289,18 @@ injectICTFlagshipGrid();
       var pb=document.getElementById('priceBTC'); if(pb) pb.textContent=str;
       var rp=document.getElementById('rulerPrice'); if(rp) rp.textContent=str;
     }
+    var ce=document.querySelector('.sym-row[data-sym="'+k+'"] .sym-change'), b0=window.DAY_OPEN&&window.DAY_OPEN[k];
+    if(ce){
+      if(typeof b0==='number' && b0>0){ var pc=(v/b0-1)*100; ce.textContent=(pc>=0?'+':'')+pc.toFixed(2)+'%'; ce.className='sym-change '+(pc>=0?'up':'dn'); }
+      else { ce.textContent='—'; ce.className='sym-change na'; }
+    }
     if(k===curSym()) renderCalc();
   }
 
   // 階段① Phase B 地基：OKX 真實 5M K 線流攝取
   window.CANDLES=window.CANDLES||{};
-  // 時框（可切換）：OKX bar 代碼 1m / 5m / 15m / 1H；WS 頻道＝'candle'+TF
+  // 時框（可切換）：OKX bar 代碼 1m / 5m / 15m / 1H
   window.TF=window.TF||'5m';
-  function tfChan(){ return 'candle'+window.TF; }
   function tfLabel(){ return window.TF==='1H'?'1H':(window.TF==='15m'?'15M':(window.TF==='1m'?'1M':'5M')); }
   function ingestCandles(k, rows){
     var arr=window.CANDLES[k]||[]; var byT={};
@@ -7302,13 +7319,27 @@ injectICTFlagshipGrid();
   // REST 歷史回補（開頁即有足夠 K 線可偵測；CORS/網路失敗則退回 WS 累積）
   function backfillCandles(k){
     var sym=null; for(var i=0;i<SYMS.length;i++){ if(SYMS[i].k===k){sym=SYMS[i];break;} } if(!sym) return;
+    var tf=window.TF;
     try{
-      fetch('https://www.okx.com/api/v5/market/candles?instId='+sym.inst+'&bar='+window.TF+'&limit=100')
+      fetch('https://www.okx.com/api/v5/market/candles?instId='+sym.inst+'&bar='+tf+'&limit=100')
         .then(function(r){ return r.json(); })
-        .then(function(j){ if(j && j.code==='0' && j.data && j.data.length){ ingestCandles(k, j.data.slice().reverse()); } })
+        .then(function(j){
+          if(tf!==window.TF) return;                                   // 等回應時切了時框 → 丟掉，避免混週期
+          if(!(j && j.code==='0' && j.data && j.data.length)) return;
+          var rows=j.data.slice().reverse(), arr=window.CANDLES[k]||[];
+          if(arr.length && +rows[0][0]>arr[arr.length-1].t) window.CANDLES[k]=[];   // 平板睡太久、中間缺 K → 從新的一段重來
+          window.CANDLE_AT[k]=Date.now();
+          ingestCandles(k, rows);
+        })
         .catch(function(){});
     }catch(_){}
   }
+  // K 線自動更新：每 30 秒一次；分頁在背景就停，切回來馬上補
+  window.CANDLE_AT=window.CANDLE_AT||{};
+  function candleStale(k){ return Date.now()-(window.CANDLE_AT[k]||0)>90000; }
+  function refreshCandles(){ if(document.hidden) return; SYMS.forEach(function(s){ backfillCandles(s.k); }); }
+  setInterval(refreshCandles,30000);
+  document.addEventListener('visibilitychange',refreshCandles);
   function paintCandleStatus(){
     var el=document.getElementById('l1candle'); if(!el) return;
     var k=curSym(), arr=(window.CANDLES&&window.CANDLES[k])||[];
@@ -7859,7 +7890,7 @@ injectICTFlagshipGrid();
     ws.onopen=function(){
       retry=0;
       ws.send(JSON.stringify({op:'subscribe',args:SYMS.map(function(s){return {channel:'tickers',instId:s.inst};})}));
-      ws.send(JSON.stringify({op:'subscribe',args:SYMS.map(function(s){return {channel:tfChan(),instId:s.inst};})}));
+      // K 線不走這條連線：OKX 的 K 線頻道已不在 public，改由 REST 每 30 秒更新（見 refreshCandles）
       clearInterval(pingTimer);
       pingTimer=setInterval(function(){ try{ if(ws&&ws.readyState===1) ws.send('ping'); }catch(_){} },20000);
     };
@@ -7870,9 +7901,9 @@ injectICTFlagshipGrid();
       if(msg.arg && msg.data && msg.data.length){
         var inst=msg.arg.instId, sym=null;
         for(var i=0;i<SYMS.length;i++){ if(SYMS[i].inst===inst){sym=SYMS[i];break;} } if(!sym) return;
-        var ch=msg.arg.channel||'';
-        if(ch.indexOf('candle')===0){ ingestCandles(sym.k, msg.data); setStatus('live','OKX 實時'); return; }
-        var last=parseFloat(msg.data[0].last);
+        if(msg.arg.channel!=='tickers') return;
+        var last=parseFloat(msg.data[0].last), dop=parseFloat(msg.data[0].sodUtc0);
+        window.DAY_OPEN=window.DAY_OPEN||{}; if(!isNaN(dop)) window.DAY_OPEN[sym.k]=dop;   // UTC 00:00（台北 08:00）開盤價
         if(!isNaN(last)){ window.LIVE_PX[sym.k]=last; window.LIVE_AT=Date.now(); paintPrice(sym.k); setStatus('live','OKX 實時'); }
       }
     };
@@ -7935,7 +7966,7 @@ injectICTFlagshipGrid();
   var L1_LS='smcpro_signal_log_v38';
   function readLog(){ try{ return JSON.parse(localStorage.getItem(L1_LS)||'[]'); }catch(_){ return []; } }
   function writeLog(a){ try{ localStorage.setItem(L1_LS, JSON.stringify(a.slice(-500))); }catch(_){} }
-  function grabLeds(){ return Array.prototype.map.call(document.querySelectorAll('.cs-led'),function(el){return el.classList.contains('ok');}); }
+  function grabLeds(){ return Array.prototype.map.call(document.querySelectorAll('.cs-led'),function(el){return el.classList.contains('idle')?null:el.classList.contains('ok');}); }
   function kzName(){ var e=document.querySelector('#kzName'); return e? e.textContent.trim().slice(0,20):null; }
 
   function snapshot(){
@@ -8038,12 +8069,12 @@ injectICTFlagshipGrid();
         else { t.textContent='📘 範例示意 · 等結構成形或填 L1'; t.setAttribute('fill','#d29922'); }
       }
       else if(txt.indexOf('現在')===0){ if(liveWr!=null) t.textContent='現在 '+fmtPx(liveWr,symDp(wrK)); }
-      else if(txt.indexOf('進場')===0){ t.textContent=src? ('進場 '+fmtPx(src.entry,symDp(wrK))) : '進場 （範例）'; }
-      else if(txt.indexOf('主 SL')===0){ t.textContent=src? ('主 SL '+fmtPx(src.sl,symDp(wrK))) : '主 SL （範例）'; }
+      else if(txt.indexOf('進場')===0){ t.textContent=src? ('進場 '+fmtPx(src.entry,symDp(wrK))) : '進場 —'; }
+      else if(txt.indexOf('主 SL')===0){ t.textContent=src? ('主 SL '+fmtPx(src.sl,symDp(wrK))) : '主 SL —'; }
       else if(txt.indexOf('TP1')===0){ t.textContent=src? ('TP1 '+fmtPx(src.tp,symDp(wrK))+rrTxt) : txt; }
-      else if(txt.indexOf('BSL')===0){ if(!src) t.textContent='BSL （範例）'; }
+      else if(txt.indexOf('BSL')===0){ if(!src) t.textContent='BSL —'; }
     });
-    var EX='（範例）';
+    var EX='—';
     function sv(sel,v){ var el=document.querySelector(sel); if(el) el.textContent=v; }
     // 右側高勝率進場卡的「價位」：手填>自動提議>範例
     var card=document.getElementById('highEntryCard');
@@ -8089,6 +8120,9 @@ injectICTFlagshipGrid();
       var eb=card.querySelector('.card-execute-btn');
       if(eb && !eb.classList.contains('executed')){ eb.textContent='⚡ 立即執行 · '+(isS2?'做空':'做多')+' '+wrK; eb.onclick=function(ev){ ev.stopPropagation(); if(typeof execHighTrade==='function') execHighTrade(); }; }
     })();
+    var dec=document.querySelector('.warroom .wr-decision'); if(dec) dec.classList.toggle('no-sig',!auto);
+    sv('.warroom .wd-cell.sl .wd-lbl', src? '主 SL · 1R='+fmtPx(Math.abs(src.entry-src.sl),symDp(wrK)) : '主 SL');
+    sv('.warroom .wd-tp[data-target-line="tp1"] .wd-tp-rr', (src && src.rr!=null)? (Math.round(src.rr*10)/10)+'R' : '—');
     if(src){
       sv('.warroom .wd-cell.entry .wd-val', fmtPx(src.entry,symDp(wrK)));
       sv('.warroom .wd-cell.sl .wd-val', fmtPx(src.sl,symDp(wrK)));
@@ -8134,7 +8168,7 @@ injectICTFlagshipGrid();
     function lvl(p,color,label,dash){ if(typeof p!=='number')return''; var y=Y(p); return '<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+R+'" y2="'+y.toFixed(1)+'" stroke="'+color+'" stroke-width="1.3" stroke-dasharray="'+(dash||'6,4')+'"/><rect x="'+(R+4)+'" y="'+(y-11).toFixed(1)+'" width="162" height="22" rx="4" fill="rgba(13,18,32,.85)" stroke="'+color+'"/><text x="'+(R+12)+'" y="'+(y+5).toFixed(1)+'" fill="'+color+'" font-size="13" font-weight="700">'+label+' '+fmtPx(p,dp)+'</text>'; }
     var s='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" font-family="\'DejaVu Sans Mono\',monospace">';
     s+='<rect width="'+W+'" height="'+H+'" fill="#0E1116"/>';
-    s+='<text x="20" y="34" fill="#e6edf3" font-size="16" font-weight="800">'+k+' '+tfLabel()+' · OKX 實時</text>';
+    s+='<text x="20" y="34" fill="#e6edf3" font-size="16" font-weight="800">'+k+' '+tfLabel()+(candleStale(k)?' · <tspan fill="#d29922">⚠ K 線超過 90 秒沒更新</tspan>':' · OKX 實時')+'</text>';
     if(plan){ s+='<rect x="'+(W-258)+'" y="16" width="242" height="26" rx="5" fill="rgba(63,185,80,.14)" stroke="#3fb950"/><text x="'+(W-137)+'" y="34" fill="#3fb950" font-size="13" font-weight="800" text-anchor="middle">🎯 你的計畫 · 實時 K 線</text>'; }
     else { s+='<rect x="'+(W-258)+'" y="16" width="242" height="26" rx="5" fill="rgba(210,153,34,.14)" stroke="#d29922"/><text x="'+(W-137)+'" y="34" fill="#d29922" font-size="13" font-weight="800" text-anchor="middle">📊 實時 K 線 · 偵測中</text>'; }
     if(!plan && det){ s+='<rect x="'+L+'" y="'+Y(det.hi).toFixed(1)+'" width="'+(R-L)+'" height="'+Math.max(0,(Y(det.lo)-Y(det.hi))).toFixed(1)+'" fill="rgba(88,166,255,.04)"/>'; s+=lvl(det.hi,'#58A6FF','區間高','4,4')+lvl(det.lo,'#58A6FF','區間低','4,4')+lvl(det.eq,'#79c0ff','EQ','2,5'); }
@@ -8276,7 +8310,7 @@ injectICTFlagshipGrid();
       +'<div class="l1-range">'
         +'<div class="l1-field"><label>區間高 (選填)</label><input id="l1rhi" type="text" inputmode="decimal" placeholder="range high"></div>'
         +'<div class="l1-field"><label>區間低 (選填)</label><input id="l1rlo" type="text" inputmode="decimal" placeholder="range low"></div>'
-        +'<div class="l1-field"><label>　</label><div style="font-size:10px;color:#6e7681;line-height:1.3;padding-top:5px">填區間→亮③位置燈<br>方向由 進場vs止損 自動判定</div></div>'
+        +'<div class="l1-field"><label>　</label><div style="font-size:10px;color:#6e7681;line-height:1.3;padding-top:5px">填區間→算③位置<br>方向由 進場vs止損 自動判定</div></div>'
       +'</div>'
       +'<div class="l1-range">'
         +'<div class="l1-field"><label>本金 USDT</label><input id="l1cap" type="text" inputmode="decimal" placeholder="800"></div>'
@@ -8399,13 +8433,10 @@ injectICTFlagshipGrid();
   // 時框切換：點左側 1H/15M/5M/1M → 重訂閱該週期 K 線頻道＋重新回補＋重畫圖
   function switchTF(tf){
     if(!tf || tf===window.TF) return;
-    var old=window.TF; window.TF=tf;
+    window.TF=tf;
     try{ document.querySelectorAll('.tf-bar .tf').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tf')===tf); }); }catch(_){}
     window.CANDLES={};                       // 清掉舊週期 K 線，避免混週期
-    try{ if(ws && ws.readyState===1){
-      ws.send(JSON.stringify({op:'unsubscribe',args:SYMS.map(function(s){return {channel:'candle'+old,instId:s.inst};})}));
-      ws.send(JSON.stringify({op:'subscribe',  args:SYMS.map(function(s){return {channel:'candle'+tf, instId:s.inst};})}));
-    } }catch(_){}
+    window.CANDLE_AT={};
     try{ SYMS.forEach(function(s){ backfillCandles(s.k); }); }catch(_){}   // REST 立即回補新週期
     _lastSyncSym=null;                        // 強制下個 tick 重畫
     try{ paintCandleStatus(); }catch(_){}
@@ -8701,7 +8732,7 @@ injectICTFlagshipGrid();
         RANK_DB[i].advisor={ model:r.model, side:r.dir, score:r.score, chapters:r.ch, status:_advStatus(r), conditions:_advConds(r) };
         if(!r.preview) RANK_DB[i].small={ model:r.model, modelFull:r.model+' 短倉', side:r.dir, score:r.score, entry:r.entry, slMain:r.sl, slSmall:r.sl, tp1:tp1, tp2:tp1, tp3:tp1, chapters:r.ch, narrative:'5M 短倉 1R' };
         // 高勝率卡接真（merge 保留 expiryMs/signalAt 等舊欄）→ 執行鈕打真值
-        if(!r.preview) RANK_DB[i].high=Object.assign({}, RANK_DB[i].high, { model:r.model, modelFull:r.model, side:r.dir, score:r.score, entry:r.entry, slMain:r.sl, slSmall:r.sl, tp1:r.tp, chapters:r.ch });
+        if(!r.preview) RANK_DB[i].high=Object.assign({}, RANK_DB[i].high, { model:r.model, modelFull:r.model, side:r.dir, score:r.score, entry:r.entry, slMain:r.sl, slSmall:r.sl, tp1:r.tp, chapters:r.ch, demo:false });
         break;
       } }
     });
@@ -8768,6 +8799,7 @@ injectICTFlagshipGrid();
     try{ paintSignalStream(scan); }catch(_){}
   }
 
+  window.smcSyncReal=function(){ syncSymbol(); refreshRankCards(); refreshAdvisorSmall(); syncWarRoom(); renderRealChart(); };
   function boot(){ try{ tagCardPrices(); }catch(_){}; try{ buildCalc(); }catch(e){ console.warn('[L1] calc',e); }; try{ wireTF(); }catch(_){} try{ connect(); }catch(e){ console.warn('[L1] ws',e); } try{ setInterval(function(){ try{ syncSymbol(); }catch(_){} try{ syncWarRoom(); }catch(_){} try{ renderRealChart(); }catch(_){} }, 1000); }catch(_){} try{ SYMS.forEach(function(s){ backfillCandles(s.k); }); }catch(_){} try{ refreshHTF(); }catch(_){} try{ setInterval(function(){ try{ refreshHTF(); }catch(_){} }, 60000); }catch(_){} try{ setInterval(function(){ try{ refreshRankCards(); }catch(_){} try{ refreshAdvisorSmall(); }catch(_){} }, 2000); }catch(_){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   console.log('%c[L1] OKX WS + 計算器 + Phase D 快照 已載入','color:#3fb950;font-weight:800');
